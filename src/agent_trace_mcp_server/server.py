@@ -3,6 +3,8 @@ import json, sys
 from . import __version__
 from . import tools as impl
 
+PROTOCOLS = ('2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05')
+
 TOOL_NAMES = ["parse_otlp_trace", "detect_trace_anomalies", "compute_span_waterfall", "diff_agent_traces"]
 TOOLS = [
     {"name":"parse_otlp_trace","description":"Parse OTLP JSON or JSONL spans into normalized trees, duration, errors, tokens, costs and critical path.","inputSchema":{"type":"object","properties":{"trace":{"description":"OTLP JSON object, span array, or JSONL string containing spans.","type":["object","array","string"]}},"required":["trace"],"additionalProperties":False},"annotations":{"readOnlyHint":True,"destructiveHint":False,"idempotentHint":True,"openWorldHint":False}},
@@ -18,15 +20,30 @@ def call(name,args):
 def handle(req):
     method=req.get("method"); ident=req.get("id")
     if method in ("notifications/initialized","notifications/cancelled") or ident is None: return None
-    if method == "initialize": result={"protocolVersion":"2025-06-18","capabilities":{"tools":{"listChanged":False}},"serverInfo":{"name":"agent-trace-mcp-server","version":__version__}}
+    if method == 'initialize':
+        requested = (req.get('params') or {}).get('protocolVersion')
+        result = {
+            'protocolVersion': requested if requested in PROTOCOLS else PROTOCOLS[0],
+            'capabilities': {'tools': {'listChanged': False}},
+            'serverInfo': {'name': 'agent-trace-mcp-server', 'version': __version__},
+        }
     elif method == "ping": result={}
     elif method == "tools/list": result={"tools":TOOLS}
     elif method == "tools/call":
-        p=req.get("params",{})
+        p = req.get('params') or {}
+        if p.get('name') not in TOOL_NAMES:
+            return {'jsonrpc': '2.0', 'id': ident, 'error': {'code': -32602, 'message': 'Unknown tool'}}
         try:
-            val=call(p.get("name",""),p.get("arguments",{}))
-            result={"content":[{"type":"text","text":json.dumps(val,sort_keys=True)}],"structuredContent":val,"isError":False}
-        except (KeyError,TypeError,ValueError) as e: result={"content":[{"type":"text","text":str(e)}],"isError":True}
+            val = call(p['name'], p.get('arguments', {}))
+            failed = False
+        except Exception as exc:
+            val = {'error': str(exc)}
+            failed = True
+        result = {
+            'content': [{'type': 'text', 'text': json.dumps(val, sort_keys=True)}],
+            'structuredContent': val,
+            'isError': failed,
+        }
     else: return {"jsonrpc":"2.0","id":ident,"error":{"code":-32601,"message":"Method not found"}}
     return {"jsonrpc":"2.0","id":ident,"result":result}
 

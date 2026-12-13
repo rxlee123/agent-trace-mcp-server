@@ -2,5 +2,9 @@
   "$schema": "https://glama.ai/mcp/schemas/server.json",
   "maintainers": [
     "rxlee123"
-  ]
+  ],
+  "name": "agent-trace-mcp-server",
+  "description": "Offline agent trace analysis: OTLP parsing, anomaly detection, waterfalls, regression gates.",
+  "repository": "https://github.com/rxlee123/agent-trace-mcp-server",
+  "license": "MIT"
 }

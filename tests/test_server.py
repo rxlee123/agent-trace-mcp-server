@@ -21,6 +21,13 @@ class ToolTests(unittest.TestCase):
   calls.insert(0,'not-json')
   p=subprocess.run([sys.executable,'-m','agent_trace_mcp_server.server'],input='\n'.join(json.dumps(x) if isinstance(x,dict) else x for x in calls)+'\n',text=True,capture_output=True,env={**os.environ,'PYTHONPATH':'src'},cwd=os.path.dirname(os.path.dirname(__file__)))
   out=[json.loads(x) for x in p.stdout.splitlines()]; self.assertEqual(len(out),7); self.assertEqual(out[0]['error']['code'],-32700); self.assertIn('serverInfo',out[1]['result']); self.assertEqual(len(out[2]['result']['tools']),4)
-  self.assertTrue(all(o['result']['isError'] is False for o in out[3:]))
+  init = out[1]['result']
+  self.assertIs(init['capabilities']['tools']['listChanged'], False)
+  self.assertEqual(init['serverInfo']['version'], '1.0.3')
+  for reply in out[3:]:
+   result = reply['result']
+   self.assertIs(result['isError'], False)
+   self.assertIsInstance(result['structuredContent'], dict)
+   self.assertEqual(result['structuredContent'], json.loads(result['content'][0]['text']))
 
 if __name__=='__main__': unittest.main()
