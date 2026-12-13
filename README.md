@@ -24,6 +24,6 @@ PYTHONPATH=src python -m agent_trace_mcp_server.server
 python -m unittest discover -s tests -v
 ```
 
-Docker: `docker run --rm -i ghcr.io/rxlee123/agent-trace-mcp-server:1.0.0`.
+Docker: `docker run --rm -i ghcr.io/rxlee123/agent-trace-mcp-server:1.0.2`.
 
 OTLP timestamps in `startTimeUnixNano`/`endTimeUnixNano` are converted to ms. Trace object schemas support `spans[]` and standard `resourceSpans[].scopeSpans[].spans[]`.
