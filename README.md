@@ -2,6 +2,12 @@
 
 MIT-licensed, zero-dependency Python 3.10+ stdio MCP server for offline OTLP/agent telemetry analysis. Accepts OTLP JSON, a span array, or JSONL. Use `PYTHONPATH=src python -m agent_trace_mcp_server.server` or Docker.
 
+## Glama listing
+
+[![rxlee123/agent-trace-mcp-server MCP server](https://glama.ai/mcp/servers/rxlee123/agent-trace-mcp-server/badges/score.svg)](https://glama.ai/mcp/servers/rxlee123/agent-trace-mcp-server)
+
+Deploy or inspect the server from its Glama listing, or try it without installing anything in the [MCP Inspector](https://glama.ai/mcp/inspector).
+
 ## Tools
 
 - `parse_otlp_trace`: normalized span tree, wall duration, errors, tokens/cost, and longest critical path.
