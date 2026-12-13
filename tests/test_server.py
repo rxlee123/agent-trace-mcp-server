@@ -23,7 +23,7 @@ class ToolTests(unittest.TestCase):
   out=[json.loads(x) for x in p.stdout.splitlines()]; self.assertEqual(len(out),7); self.assertEqual(out[0]['error']['code'],-32700); self.assertIn('serverInfo',out[1]['result']); self.assertEqual(len(out[2]['result']['tools']),4)
   init = out[1]['result']
   self.assertIs(init['capabilities']['tools']['listChanged'], False)
-  self.assertEqual(init['serverInfo']['version'], '1.0.3')
+  self.assertEqual(init['serverInfo']['version'], '1.0.4')
   for reply in out[3:]:
    result = reply['result']
    self.assertIs(result['isError'], False)

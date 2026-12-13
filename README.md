@@ -26,6 +26,18 @@ PYTHONPATH=src python -m agent_trace_mcp_server.server
 python -m unittest discover -s tests -v
 ```
 
-Docker: `docker run --rm -i ghcr.io/rxlee123/agent-trace-mcp-server:1.0.3`.
+Docker: `docker run --rm -i ghcr.io/rxlee123/agent-trace-mcp-server:1.0.4`.
 
 OTLP timestamps in `startTimeUnixNano`/`endTimeUnixNano` are converted to ms. Trace object schemas support `spans[]` and standard `resourceSpans[].scopeSpans[].spans[]`.
+
+## Try the tools over stdio
+
+The sample run has a slow root span and a failed search. The CI comparison returns `passed: false` because latency and errors exceed their limits. A value equal to a limit passes.
+
+For token investigations, inspect `token_sum` and `spans[].tokens` from `parse_otlp_trace`. The anomaly detector does not apply token thresholds. To compute a critical-path span’s share, match its waterfall ID against `critical_path` and divide its duration by `critical_path_ms` when positive. This path sums nested durations and can exceed wall time.
+
+Run these [sample requests](examples/calls.jsonl) from the repository root. Each line contains a complete `tools/call` with arguments you can reuse after initialization.
+
+```sh
+PYTHONPATH=src python -m agent_trace_mcp_server.server < examples/calls.jsonl
+```

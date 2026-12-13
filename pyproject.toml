@@ -4,7 +4,7 @@ build-backend = "agent_trace_mcp_server.buildless"
 
 [project]
 name = "agent-trace-mcp-server"
-version = "1.0.3"
+version = "1.0.4"
 description = "Offline OTLP and agent trace analysis MCP server"
 requires-python = ">=3.10"
 license = "MIT"
