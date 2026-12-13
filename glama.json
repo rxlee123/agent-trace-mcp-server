@@ -1,0 +1,1 @@
+{"name":"agent-trace-mcp-server","description":"Offline agent trace analysis MCP server","command":"python -m agent_trace_mcp_server.server","transport":"stdio"}
