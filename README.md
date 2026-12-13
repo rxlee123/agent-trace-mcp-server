@@ -1,5 +1,7 @@
 # Agent Trace MCP Server
 
+<img src="assets/logo-400.png" alt="Agent Trace MCP Server logo" width="96" height="96">
+
 MIT-licensed, zero-dependency Python 3.10+ stdio MCP server for offline OTLP/agent telemetry analysis. Accepts OTLP JSON, a span array, or JSONL. Use `PYTHONPATH=src python -m agent_trace_mcp_server.server` or Docker.
 
 ## Glama listing
