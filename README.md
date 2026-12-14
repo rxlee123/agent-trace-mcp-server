@@ -21,6 +21,8 @@ Deploy or inspect the server from its Glama listing, or try it without installin
 
 For trace waterfall visualization see [Agent Trace Waterfall](https://rxlee123.github.io/tools/agent-trace-waterfall.html); core project: [agent-trace-core](https://github.com/rxlee123/agent-trace-core). For offline flamegraphs and trace comparisons, get the [AgentTrace Pro Kit — $19](https://rxlee3.gumroad.com/l/bnngl). The [7-in-1 All-Access Suite — $49](https://rxlee3.gumroad.com/l/memccg) includes AgentTrace, PromptDiff and everything in the [5-in-1 Suite — $39](https://rxlee3.gumroad.com/l/qklfjg).
 
+To inspect an OTLP JSON export without an MCP client, run [`otel_agent_trace_audit.py`](https://gist.github.com/rxlee123/be57248c9ad90f9885aee3e291ab5961) locally with Python 3.10+ and the standard library.
+
 ## Run
 
 ```sh
