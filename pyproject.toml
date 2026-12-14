@@ -1,6 +1,6 @@
 [build-system]
-requires = []
-build-backend = "agent_trace_mcp_server.buildless"
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
 
 [project]
 name = "agent-trace-mcp-server"
@@ -17,3 +17,6 @@ Documentation = "https://github.com/rxlee123/agent-trace-mcp-server#readme"
 
 [project.scripts]
 agent-trace = "agent_trace_mcp_server.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
