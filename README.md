@@ -32,6 +32,8 @@ python -m unittest discover -s tests -v
 
 Docker: `docker run --rm -i ghcr.io/rxlee123/agent-trace-mcp-server:1.0.4`.
 
+To launch this image from your client, select `agent-trace` in the [MCP Multi-Client Config Generator](https://rxlee123.github.io/tools/mcp-client-config-generator.html) and copy the generated JSON.
+
 OTLP timestamps in `startTimeUnixNano`/`endTimeUnixNano` are converted to ms. Trace object schemas support `spans[]` and standard `resourceSpans[].scopeSpans[].spans[]`.
 
 ## Try the tools over stdio
