@@ -10,5 +10,10 @@ requires-python = ">=3.10"
 license = "MIT"
 license-files = ["LICENSE"]
 
+[project.urls]
+Homepage = "https://rxlee123.github.io/tools/agent-trace-waterfall.html"
+Repository = "https://github.com/rxlee123/agent-trace-mcp-server"
+Documentation = "https://github.com/rxlee123/agent-trace-mcp-server#readme"
+
 [project.scripts]
 agent-trace = "agent_trace_mcp_server.server:main"
